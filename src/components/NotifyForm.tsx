@@ -5,14 +5,7 @@ import { useId, useState, type FormEvent } from "react";
 
 type Status = "idle" | "sending" | "done" | "error";
 
-export function NotifyForm({
-  className = "",
-  pill = false,
-}: {
-  className?: string;
-  /** Rounded pill fields for the homepage newsletter block. */
-  pill?: boolean;
-}) {
+export function NotifyForm({ className = "" }: { className?: string }) {
   const emailId = useId();
   const consentId = useId();
   const [email, setEmail] = useState("");
@@ -71,7 +64,7 @@ export function NotifyForm({
   }
 
   return (
-    <div className={`w-full ${pill ? "" : "max-w-md"} ${className}`}>
+    <div className={`w-full max-w-md ${className}`}>
       <form onSubmit={onSubmit} className="flex flex-col gap-3">
         <div className="flex flex-col gap-2 sm:flex-row">
           <label htmlFor={emailId} className="sr-only">
@@ -88,11 +81,7 @@ export function NotifyForm({
             placeholder="Email address"
             value={email}
             onChange={(event) => setEmail(event.target.value)}
-            className={`min-w-0 flex-1 text-ink outline-none ring-blue/30 placeholder:text-mute focus-visible:ring-2 ${
-              pill
-                ? "rounded-full bg-white px-6 py-4 text-base"
-                : "rounded-xl border border-line bg-white px-4 py-3 text-sm"
-            }`}
+            className="min-w-0 flex-1 rounded-xl border border-line bg-white px-4 py-3 text-sm text-ink outline-none ring-blue/30 placeholder:text-mute focus-visible:ring-2"
           />
           <input
             type="text"
@@ -105,9 +94,7 @@ export function NotifyForm({
           <button
             type="submit"
             disabled={status === "sending" || !consent}
-            className={`shrink-0 bg-blue font-medium text-white disabled:opacity-60 ${
-              pill ? "rounded-full px-8 py-4 text-base" : "rounded-xl px-6 py-3 text-sm"
-            }`}
+            className="shrink-0 rounded-xl bg-blue px-6 py-3 text-sm font-medium text-white disabled:opacity-60"
           >
             {status === "sending" ? "Saving email…" : "Email me notes"}
           </button>

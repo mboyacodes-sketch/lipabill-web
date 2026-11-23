@@ -51,9 +51,22 @@ export default function CookiesPage() {
           recorded. Payment numbers and amounts are never sent.
         </p>
         <p>
-          There is no cookie consent banner on this site. We do not set a
-          preference cookie. Vercel Web Analytics runs because it is
-          cookieless.
+          If you answer the cookie banner, we store one first-party preference
+          cookie:
+        </p>
+        <ul>
+          <li>
+            <strong>{legal.cookieName}</strong> — value <code>essential</code>{" "}
+            or <code>all</code>. Lasts {legal.cookieMaxAgeDays} days. Path{" "}
+            <code>/</code>. SameSite=Lax. Purpose: remember that we asked, so
+            the banner does not return every visit.
+          </li>
+        </ul>
+        <p>
+          There are no optional marketing cookies to turn on. Choosing
+          “Accept” or “Essential only” currently has the same effect: we only
+          store that preference. We still ask, so the choice is recorded.
+          Vercel Web Analytics runs either way because it is cookieless.
         </p>
       </section>
 
@@ -89,8 +102,9 @@ export default function CookiesPage() {
       <section>
         <h2>How to change your mind</h2>
         <p>
-          For website email list removal or other requests, email{" "}
-          <a href={`mailto:${legal.email}`}>{legal.email}</a>.
+          Clear cookies for lipabill.app in your browser, or delete the{" "}
+          {legal.cookieName} cookie. The banner will ask again. You can also
+          email <a href={`mailto:${legal.email}`}>{legal.email}</a>.
         </p>
       </section>
     </LegalDoc>

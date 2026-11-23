@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Montserrat } from "next/font/google";
 import { Analytics } from "@/components/Analytics";
 import { JsonLd } from "@/components/JsonLd";
+import { SiteDock } from "@/components/SiteDock";
 import { legal } from "@/lib/legal";
 import { absoluteUrl, site } from "@/lib/site";
 import "./globals.css";
@@ -120,6 +121,7 @@ export default function RootLayout({
         <div id="main" className="flex flex-1 flex-col">
           {children}
         </div>
+        <SiteDock />
         <Analytics />
       </body>
     </html>

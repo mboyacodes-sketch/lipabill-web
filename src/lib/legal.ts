@@ -2,8 +2,8 @@ import { playStore, site } from "@/lib/site";
 
 /** Public legal facts. Do not invent a company number, PIN, or street address here. */
 export const legal = {
-  updatedIso: "2026-11-23",
-  updatedLabel: "23 November 2026",
+  updatedIso: "2026-11-02",
+  updatedLabel: "2 November 2026",
   tradingName: "LipaBill",
   product: "LipaBill Android app and lipabill.app",
   country: "Kenya",
@@ -13,6 +13,8 @@ export const legal = {
   playUrl: playStore.url,
   governingLaw: "the laws of Kenya",
   odpc: "https://www.odpc.go.ke/",
+  cookieName: "lb_consent",
+  cookieMaxAgeDays: 180,
 } as const;
 
 export const legalPaths = {
