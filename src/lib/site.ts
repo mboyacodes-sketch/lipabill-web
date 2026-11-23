@@ -31,14 +31,6 @@ export const playStore = {
   url: "https://play.google.com/store/apps/details?id=com.lipabill.app",
 } as const;
 
-export const launchLiveCopy = {
-  badge: "Live",
-  line: "LipaBill is on Google Play.",
-  detail:
-    "Kenya, Tanzania, Uganda, and Rwanda on Android. See where the money went on this phone — not in a LipaBill cloud. Send and Pay still run on Kenya M-Pesa.",
-  cta: "Get the app",
-} as const;
-
 /** Play Console “Delete data URL” — https://lipabill.app/delete */
 export const deleteDataPath = "/delete";
 

@@ -180,10 +180,6 @@ export default function PrivacyPage() {
           <li>
             Firebase: Google’s retention for Analytics and Crashlytics.
           </li>
-          <li>
-            Cookie preference: up to {legal.cookieMaxAgeDays} days, or until
-            you clear it.
-          </li>
         </ul>
       </section>
 
