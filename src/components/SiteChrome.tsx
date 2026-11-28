@@ -55,13 +55,14 @@ export function SiteHeader() {
   );
 }
 
-export function SiteFooter() {
+export function SiteFooter({ showCta = true }: { showCta?: boolean }) {
   return (
     <>
-      <section className="border-t border-line/70 bg-bar text-white">
+      {showCta ? (
+      <section className="border-t border-line/70 bg-night text-white">
         <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-5 py-12 sm:flex-row sm:items-center sm:px-8 sm:py-14">
           <div>
-            <p className="text-xs font-medium uppercase tracking-[0.18em] text-sky">
+            <p className="text-xs font-medium uppercase tracking-[0.18em] text-accent">
               See, then move
             </p>
             <h2 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">
@@ -71,8 +72,9 @@ export function SiteFooter() {
           <PlayStoreButton tone="onDark" />
         </div>
       </section>
+      ) : null}
 
-      <footer className="border-t border-white/10 bg-bar pb-10 pt-2 text-sky/80">
+      <footer className="border-t border-white/10 bg-night pb-10 pt-8 text-sky/80">
         <div className="mx-auto flex max-w-6xl flex-col gap-4 px-5 text-sm sm:flex-row sm:items-center sm:justify-between sm:px-8">
           <p className="flex items-center gap-2 font-medium text-white/90">
             <Image

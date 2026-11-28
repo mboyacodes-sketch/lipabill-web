@@ -94,7 +94,7 @@ export function NotifyForm({ className = "" }: { className?: string }) {
           <button
             type="submit"
             disabled={status === "sending" || !consent}
-            className="shrink-0 rounded-xl bg-blue px-6 py-3 text-sm font-medium text-white disabled:opacity-60"
+            className="shrink-0 rounded-xl bg-night px-6 py-3 text-sm font-medium text-white hover:bg-slate disabled:opacity-40"
           >
             {status === "sending" ? "Saving email…" : "Email me notes"}
           </button>

@@ -56,7 +56,7 @@ export function SocialShareLanding({ platform, handle, profileUrl }: Props) {
             <button
               type="button"
               onClick={() => openPlayStore()}
-              className="flex min-h-10 items-center justify-center rounded-xl px-4 text-sm font-semibold text-blue"
+              className="flex min-h-10 items-center justify-center rounded-xl px-4 text-sm font-semibold text-slate"
             >
               Get LipaBill
             </button>
@@ -73,8 +73,8 @@ export function SocialShareLanding({ platform, handle, profileUrl }: Props) {
   return (
     <LinkLandingShell toast={toast} brandCaption="Social link">
       <LinkLandingPanel>
-        <p className="inline-flex items-center gap-1.5 text-[0.65rem] font-semibold uppercase tracking-[0.08em] text-blue">
-          <span className="h-1.5 w-1.5 rounded-full bg-blue" aria-hidden />
+        <p className="inline-flex items-center gap-1.5 text-[0.65rem] font-semibold uppercase tracking-[0.08em] text-slate">
+          <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden />
           {label}
         </p>
         <h1 className="mt-2 text-[1.125rem] font-semibold tracking-tight leading-snug text-ink">
@@ -101,14 +101,14 @@ export function SocialShareLanding({ platform, handle, profileUrl }: Props) {
         <div className="mt-4 flex flex-col gap-1.5">
           <a
             href={profileUrl}
-            className="flex min-h-11 items-center justify-center rounded-xl bg-blue px-4 text-sm font-semibold tracking-tight text-white shadow-[0_10px_22px_-14px_rgba(26,63,156,0.85)] no-underline"
+            className="flex min-h-11 items-center justify-center rounded-xl bg-night px-4 text-sm font-semibold tracking-tight text-white shadow-[0_14px_28px_-16px_rgba(21,36,58,0.9)] hover:bg-slate no-underline"
           >
             Open {label}
           </a>
           <button
             type="button"
             onClick={() => openPlayStore()}
-            className="flex min-h-10 items-center justify-center rounded-xl px-4 text-sm font-semibold text-blue"
+            className="flex min-h-10 items-center justify-center rounded-xl px-4 text-sm font-semibold text-slate"
           >
             Get LipaBill
           </button>

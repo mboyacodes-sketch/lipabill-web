@@ -44,10 +44,10 @@ export function LiveBanner() {
     <div className="pointer-events-none p-4 pb-2">
       <div
         role="status"
-        className="pointer-events-auto mx-auto flex max-w-xl flex-col gap-3 overflow-hidden rounded-3xl bg-[#2f6bff] px-5 py-4 text-white shadow-[0_24px_60px_-16px_rgba(15,28,51,0.55)] sm:max-w-2xl sm:flex-row sm:items-center sm:gap-5 sm:px-6 sm:py-5"
+        className="pointer-events-auto mx-auto flex max-w-xl flex-col gap-3 overflow-hidden rounded-3xl bg-night px-5 ring-1 ring-white/10 py-4 text-white shadow-[0_24px_60px_-16px_rgba(15,28,51,0.55)] sm:max-w-2xl sm:flex-row sm:items-center sm:gap-5 sm:px-6 sm:py-5"
       >
         <div className="min-w-0 flex-1 text-center sm:text-left">
-          <p className="text-[0.7rem] font-bold uppercase tracking-[0.18em] text-white/80">
+          <p className="text-[0.7rem] font-bold uppercase tracking-[0.18em] text-accent">
             {launchLiveCopy.badge} on Google Play
           </p>
           <p className="mt-1 text-lg font-semibold leading-snug tracking-tight sm:text-xl">

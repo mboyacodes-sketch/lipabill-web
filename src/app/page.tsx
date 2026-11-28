@@ -1,40 +1,27 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ConnectorLines } from "@/components/ConnectorLines";
 import { JsonLd } from "@/components/JsonLd";
-import { LaunchPromo } from "@/components/LaunchPromo";
-import {
-  OrbitScaleProvider,
-  OrbitStageScale,
-} from "@/components/OrbitScale";
 import { NotifyForm } from "@/components/NotifyForm";
-import { PassesShowcase } from "@/components/PassesShowcase";
+import { PlayStoreButton } from "@/components/PlayStoreButton";
 import { RailsStage } from "@/components/RailsStage";
-import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
-import { SocialsShowcase } from "@/components/SocialsShowcase";
-import { faqJsonLd, homeFaqs, softwareApplicationJsonLd } from "@/lib/site";
+import { SiteFooter } from "@/components/SiteChrome";
+import { HomeNav } from "@/components/home/HomeNav";
+import { SmsToStory } from "@/components/home/SmsToStory";
+import { legalPaths } from "@/lib/legal";
+import { regions } from "@/lib/rails";
+import {
+  faqJsonLd,
+  homeFaqs,
+  softwareApplicationJsonLd,
+} from "@/lib/site";
 
-const steps = [
-  {
-    n: "01",
-    title: "See the story",
-    body: "Where it went — rent, family, a till — from the confirmation texts you already get, across the wallets you pick.",
-  },
-  {
-    n: "02",
-    title: "Do the next thing",
-    body: "Send, pay, get paid, or share a social code. Even when data is weak.",
-  },
-  {
-    n: "03",
-    title: "What it became",
-    body: "The trip, the night out, a QR so someone can pay you.",
-  },
-];
+const railNames = Array.from(
+  new Set(regions.flatMap((region) => region.rails.map((rail) => rail.label)))
+);
 
 export default function Home() {
   return (
-    <main className="flex-1">
+    <main className="flex-1 bg-canvas text-night">
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -42,480 +29,513 @@ export default function Home() {
         }}
       />
 
-      <OrbitScaleProvider>
-      <section className="hero-soft relative overflow-hidden">
-        <div className="relative z-10">
-          <SiteHeader />
-          <div className="mx-auto max-w-[90rem] px-5 pt-1 sm:px-8 xl:px-10">
-            <p
-              aria-hidden
-              className="watermark text-center text-[clamp(3.4rem,13vw,8.75rem)]"
-            >
-              LipaBill
+      <HomeNav />
+
+      {/* ───────────── Hero ───────────── */}
+      <section className="hero-bg relative overflow-hidden">
+        <div className="mx-auto grid max-w-7xl items-center gap-14 px-5 pb-20 pt-10 sm:px-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:gap-10 lg:pb-28 lg:pt-16">
+          <div className="relative z-10">
+            <p className="inline-flex items-center gap-2 rounded-full border border-night/10 bg-white/70 py-1.5 pl-1.5 pr-3.5 text-xs font-medium text-night/80">
+              <span className="rounded-full bg-accent px-2 py-0.5 text-[0.65rem] font-bold uppercase tracking-wider text-night">
+                Live
+              </span>
+              Kenya · Tanzania · Uganda · Rwanda
             </p>
-          </div>
-          <div className="mx-auto grid max-w-[90rem] items-center gap-12 px-5 pb-16 pt-6 sm:px-8 xl:grid-cols-[minmax(22rem,32rem)_minmax(0,1fr)] xl:gap-8 xl:px-10 xl:pb-16 xl:pt-4">
-            <div className="relative z-20 mx-auto flex w-full max-w-xl flex-col items-center text-center lg:mx-0 lg:max-w-none lg:items-start lg:text-left">
-              <p className="text-xs font-medium uppercase tracking-[0.18em] text-blue">
-                Local first · East Africa on Google Play
-              </p>
-              <h1 className="mt-3 text-[clamp(2.4rem,1.5rem+2.6vw,3.75rem)] font-semibold leading-[1.05] tracking-tight text-ink">
-                Your money has a story.
-                <br />
-                <span className="text-blue">See it clearly.</span>
-              </h1>
-              <p className="mt-4 max-w-md text-lg leading-relaxed text-ink-soft">
-                Rent, family, a night out, the train you already booked.
-                LipaBill brings that picture together — then you can send,
-                pay, share a social code, or show a pass, even when data is
-                weak.
-              </p>
-              <p className="mt-3 max-w-md text-sm leading-relaxed text-mute">
-                The ledger stays on this phone. You pick the wallets.
-              </p>
-              <a
-                href="#rails"
-                className="mt-4 text-sm font-medium text-blue hover:underline"
-              >
-                Kenya · Tanzania · Uganda · Rwanda
+            <h1 className="mt-7 text-[clamp(3rem,1.6rem+5.4vw,6.25rem)] font-semibold leading-[0.92] tracking-[-0.045em]">
+              Your money
+              <br />
+              has a{" "}
+              <span className="serif accent-mark italic tracking-[-0.02em]">story.</span>
+            </h1>
+            <p className="mt-7 max-w-[34rem] text-lg leading-relaxed text-night/70 sm:text-xl">
+              LipaBill turns the M-Pesa, Airtel and bank texts already on your
+              phone into one clear picture of where it went — then lets you
+              send, pay, or show the ticket, even when data is weak.
+            </p>
+            <div className="mt-9 flex flex-wrap items-center gap-4">
+              <PlayStoreButton />
+              <a href="#how" className="btn-ghost">
+                See how it works
+                <span aria-hidden>↓</span>
               </a>
-              <LaunchPromo className="mt-8" />
-              <div id="notify" className="mt-6 w-full max-w-md scroll-mt-24">
-                <NotifyForm />
-              </div>
             </div>
+            <dl className="mt-12 grid max-w-lg grid-cols-3 divide-x divide-night/10 border-y border-night/10">
+              {[
+                ["Free", "on Google Play"],
+                ["No sign-up", "nothing to create"],
+                ["On-device", "ledger stays here"],
+              ].map(([k, v]) => (
+                <div key={k} className="px-3 py-4 first:pl-0 sm:px-4">
+                  <dt className="whitespace-nowrap text-[0.95rem] font-semibold tracking-tight sm:text-lg">{k}</dt>
+                  <dd className="mt-0.5 text-xs text-night/55">{v}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
 
-            <div className="relative">
-              <div className="relative mx-auto w-full max-w-[22rem] sm:max-w-[26rem] xl:hidden">
-                <div
-                  aria-hidden
-                  className="absolute left-1/2 top-1/2 -z-10 h-[120%] w-[130%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(47,107,255,0.2),transparent_68%)]"
-                />
-                <PhoneFan />
-              </div>
+          <HeroVisual />
+        </div>
+      </section>
 
-              <div
-                id="orbit-wide"
-                className="relative hidden h-[min(44rem,72vh)] min-h-[36rem] xl:block"
+      {/* ───────────── Wallet marquee ───────────── */}
+      <section className="border-y border-night bg-night py-5 text-white" aria-label="Supported wallets and banks">
+        <div className="marquee overflow-hidden">
+          <div className="marquee-track">
+            {[0, 1].map((copy) => (
+              <ul
+                key={copy}
+                aria-hidden={copy === 1}
+                className="flex shrink-0 items-center"
               >
-                <OrbitStageScale className="relative h-full w-full">
-                  <div
-                    id="orbit-stage"
-                    className="relative h-full w-full"
+                {railNames.map((name) => (
+                  <li
+                    key={name}
+                    className="flex items-center whitespace-nowrap px-6 text-lg font-medium tracking-tight text-white/80"
                   >
-                    <ConnectorLines stageId="orbit-stage" />
-                    <div
-                      aria-hidden
-                      className="bg-halo !top-1/2 !h-[min(40rem,70%)] !w-[min(40rem,70%)]"
-                    />
-
-                    {/* Spoke cards sit behind the phone fan */}
-                    <div className="absolute left-0 top-[4%] z-[8] w-[11.5rem]">
-                      <div
-                        data-orbit-spoke
-                        className="float-card tilt p-4"
-                        style={{ ["--tilt" as string]: "-7deg" }}
-                      >
-                        <p className="text-[0.7rem] font-medium uppercase tracking-wide text-mute">
-                          The whole picture
-                        </p>
-                        <div className="mt-3 flex items-center gap-3">
-                          <div
-                            className="h-14 w-14 shrink-0 rounded-full"
-                            style={{
-                              background:
-                                "conic-gradient(#2f6bff 0 52%, #9cbcff 52% 78%, #e8eef8 78% 100%)",
-                            }}
-                          />
-                          <div className="min-w-0 flex-1 space-y-2">
-                            <div className="h-2 rounded-full bg-sky" />
-                            <div className="h-2 w-[80%] rounded-full bg-sky/70" />
-                            <div className="h-2 w-[55%] rounded-full bg-sky/50" />
-                          </div>
-                        </div>
-                        <div className="mt-3 grid grid-cols-3 gap-1.5">
-                          {(
-                            [
-                              { label: "Send", href: "/mpesa" },
-                              { label: "Pay", href: "/mpesa" },
-                              { label: "Socials", href: "/socials" },
-                              { label: "Passes", href: "/sgr" },
-                            ] as const
-                          ).map((item) => (
-                            <Link
-                              key={item.label}
-                              href={item.href}
-                              className="rounded-lg bg-sky-soft px-1 py-2 text-center text-[0.55rem] font-medium text-blue-deep hover:bg-sky"
-                            >
-                              {item.label}
-                            </Link>
-                          ))}
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="absolute bottom-[3%] left-0 z-[8] w-[12.75rem]">
-                      <div data-orbit-spoke className="flex flex-col gap-2.5">
-                        <StepCard
-                          className="tilt tilt-delay"
-                          tilt="-4deg"
-                          n="1"
-                          title="See the story"
-                          body="Where it went, from the wallets you already use."
-                        />
-                        <StepCard
-                          className="tilt"
-                          tilt="3deg"
-                          n="2"
-                          title="Do the next thing"
-                          body="Send, pay, get paid, or share a social code."
-                        />
-                        <StepCard
-                          className="tilt tilt-slow"
-                          tilt="-5deg"
-                          n="3"
-                          title="What it became"
-                          body="The trip, the night out, money on its way in."
-                        />
-                      </div>
-                    </div>
-
-                    <div className="absolute right-0 top-[4%] z-[8] w-[11.5rem]">
-                      <div
-                        data-orbit-spoke
-                        className="float-card tilt tilt-delay p-4"
-                        style={{ ["--tilt" as string]: "6deg" }}
-                      >
-                        <div className="flex items-center justify-between">
-                          <p className="text-[0.7rem] font-medium uppercase tracking-wide text-mute">
-                            Clarity
-                          </p>
-                          <span className="rounded-md bg-sky px-2 py-0.5 text-[0.65rem] font-medium text-blue-deep">
-                            Insights
-                          </span>
-                        </div>
-                        <div className="mt-4 flex h-20 items-end gap-1.5">
-                          {[35, 55, 42, 70, 48, 85, 62, 90, 58].map((h, i) => (
-                            <span
-                              key={i}
-                              className="flex-1 rounded-t-md bg-blue/85"
-                              style={{ height: `${h}%` }}
-                            />
-                          ))}
-                        </div>
-                        <p className="mt-3 text-xs text-ink-soft">
-                          What is shaping your money
-                        </p>
-                      </div>
-                    </div>
-
-                    <div className="absolute bottom-[3%] right-0 z-[8] w-[13rem]">
-                      <div
-                        data-orbit-spoke
-                        className="float-card tilt p-4"
-                        style={{ ["--tilt" as string]: "5deg" }}
-                      >
-                        <p className="text-base font-semibold text-ink">
-                          What the money became
-                        </p>
-                        <p className="mt-1.5 text-sm leading-relaxed text-mute">
-                          The trip you booked. A night out. A QR so someone can
-                          pay you. Open either without data.
-                        </p>
-                        <TicketIllustration />
-                      </div>
-                    </div>
-
-                    <div
-                      data-orbit-hub
-                      className="absolute left-1/2 top-1/2 z-30 w-[min(100%,22rem)] -translate-x-1/2 -translate-y-1/2"
-                    >
-                      <PhoneFan />
-                    </div>
-                  </div>
-                </OrbitStageScale>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-      </OrbitScaleProvider>
-
-      <section className="border-t border-line/70 bg-paper px-5 py-14 sm:px-8 sm:py-16">
-        <div className="mx-auto grid max-w-6xl gap-4 sm:grid-cols-3">
-          {steps.map((step) => (
-            <div
-              key={step.n}
-              className="rounded-2xl border border-line bg-white px-5 py-5"
-            >
-              <p className="text-sm font-semibold tabular-nums text-blue">{step.n}</p>
-              <h2 className="mt-3 text-base font-semibold tracking-tight text-ink">
-                {step.title}
-              </h2>
-              <p className="mt-1.5 text-sm leading-relaxed text-mute">{step.body}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <RailsStage />
-
-      <section className="border-t border-line/70 bg-mist px-5 py-16 sm:px-8 sm:py-20">
-        <div className="mx-auto max-w-6xl">
-          <p className="text-xs font-medium uppercase tracking-[0.18em] text-blue">
-            See, then move
-          </p>
-          <h2 className="mt-3 max-w-xl text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
-            Seeing where it went is only the beginning.
-          </h2>
-          <p className="mt-4 max-w-2xl text-[1.05rem] leading-relaxed text-ink-soft">
-            Every confirmation is rent, family, a till, a ticket. LipaBill
-            puts that picture together on this phone so you can see what is
-            shaping your money — then send, pay, or show the code from here.
-            It is not a bank. Kenya, Tanzania, Uganda, and Rwanda are live on
-            Google Play. Send and Pay still run on Kenya M-Pesa.
-          </p>
-          <div className="mt-14 grid gap-x-16 gap-y-12 sm:grid-cols-2">
-            <Feature
-              label="The picture"
-              title="Where it actually went"
-              body="Built from confirmation texts for the wallets and banks you pick in Kenya, Tanzania, Uganda, and Rwanda — M-Pesa, Airtel Money, MTN MoMo, KCB, and others. Balance and history stay on this phone, not in a LipaBill account."
-              href="/mpesa"
-            />
-            <Feature
-              label="What keeps costing you"
-              title="See what is shaping your money"
-              body="Charts from history already on your phone. Optional no-spend challenges and a short weekly check-in if you want them."
-            />
-            <Feature
-              label="When it needs to move"
-              title="Confirm, then send or pay"
-              body="In Kenya, send to a person or pay a bill, till, or Pochi on M-Pesa. You confirm the amount and who gets paid. Then it runs on this phone — even when data is weak."
-              href="/mpesa"
-            />
-            <Feature
-              label="Money coming in"
-              title="A QR so someone can pay you"
-              body="Share a code or link for your phone, till, or paybill. Repeat a past payment when you need the same one again."
-              href="/#passes"
-            />
-            <Feature
-              label="Socials"
-              title="Share the handles you already use"
-              body="WhatsApp, Instagram, TikTok, and more on Request. Friends scan a code and land on your page — app if they have it, web if they don’t."
-              href="/socials"
-            />
-            <Feature
-              label="What it became"
-              title="The trip or night you already paid for"
-              body="An SGR seat or an event stub is the money already spent. Open the QR at the gate even without data."
-              href="/sgr"
-            />
-            <Feature
-              label="Yours"
-              title="The picture stays with you"
-              body="Fingerprint, face, or your phone PIN. Hide the balance until you tap. Uninstall, and that history leaves with the app."
-            />
-          </div>
-        </div>
-      </section>
-
-      <SocialsShowcase />
-
-      <PassesShowcase />
-
-      <section
-        id="faq"
-        className="border-t border-line/70 bg-paper px-5 py-16 sm:px-8 sm:py-20"
-      >
-        <div className="mx-auto max-w-3xl">
-          <p className="text-xs font-medium uppercase tracking-[0.18em] text-blue">
-            Questions
-          </p>
-          <h2 className="mt-3 text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
-            Straight answers
-          </h2>
-          <div className="mt-10 space-y-8">
-            {homeFaqs.map((item) => (
-              <div key={item.question}>
-                <h3 className="font-semibold text-ink">{item.question}</h3>
-                <p className="mt-2 leading-relaxed text-ink-soft">{item.answer}</p>
-              </div>
+                    {name}
+                    <span className="ml-12 text-accent" aria-hidden>
+                      ✦
+                    </span>
+                  </li>
+                ))}
+              </ul>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="border-t border-line/70 bg-mist px-5 py-16 sm:px-8 sm:py-20">
-        <div className="mx-auto max-w-3xl">
-          <p className="text-xs font-medium uppercase tracking-[0.18em] text-blue">
-            Yours
-          </p>
-          <h2 className="mt-3 text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
-            That picture stays on this phone.
-          </h2>
-          <p className="mt-4 text-[1.05rem] leading-relaxed text-ink-soft">
-            Payments, tickets, and settings live under your fingerprint, face,
-            or phone PIN. There is no LipaBill account that holds your money
-            story. Uninstall, and it leaves with the app.
-          </p>
-          <p className="mt-6 text-sm text-mute">
-            Details in our{" "}
-            <Link href="/privacy" className="font-medium text-blue hover:underline">
-              privacy policy
-            </Link>
-            .
-          </p>
+      {/* ───────────── How it works: SMS → story ───────────── */}
+      <section id="how" className="bg-canvas scroll-mt-20 px-5 py-24 sm:px-8 sm:py-32">
+        <div className="mx-auto max-w-7xl">
+          <div className="reveal grid gap-10 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1fr)] lg:items-end">
+            <div>
+              <p className="eyebrow text-slate">How it works</p>
+              <h2 className="mt-4 text-[clamp(2.25rem,1.4rem+3.4vw,4.25rem)] font-semibold leading-[0.98] tracking-[-0.04em]">
+                Texts in.
+                <br />
+                <span className="serif italic text-slate">A story</span> out.
+              </h2>
+            </div>
+            <p className="max-w-xl text-lg leading-relaxed text-night/70 lg:justify-self-end">
+              Every confirmation is rent, family, a till, a ticket. LipaBill
+              reads the ones you allow and sorts them on this phone — no bank
+              login, no cloud account, no spreadsheet.
+            </p>
+          </div>
+
+          <div className="reveal mt-14">
+            <SmsToStory />
+          </div>
+
+          <ol className="mt-16 grid gap-px overflow-hidden rounded-[1.5rem] border border-rule bg-rule sm:grid-cols-3">
+            {[
+              {
+                n: "01",
+                title: "See the story",
+                body: "Where it went — rent, family, a till — across the wallets and banks you pick.",
+              },
+              {
+                n: "02",
+                title: "Do the next thing",
+                body: "Send, pay a bill, till or Pochi, or share a QR so someone can pay you.",
+              },
+              {
+                n: "03",
+                title: "Keep what it became",
+                body: "The SGR seat, the event stub — opens at the gate without data.",
+              },
+            ].map((step) => (
+              <li key={step.n} className="bg-white p-7 sm:p-8">
+                <p className="serif text-5xl italic text-slate/40">{step.n}</p>
+                <h3 className="mt-6 text-lg font-semibold tracking-tight">{step.title}</h3>
+                <p className="mt-2 text-[0.95rem] leading-relaxed text-night/65">{step.body}</p>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
-      <SiteFooter />
+      {/* ───────────── Features bento ───────────── */}
+      <section id="features" className="scroll-mt-20 bg-canvas-deep px-5 py-24 sm:px-8 sm:py-32">
+        <div className="mx-auto max-w-7xl">
+          <div className="reveal max-w-3xl">
+            <p className="eyebrow text-slate">Features</p>
+            <h2 className="mt-4 text-[clamp(2.25rem,1.4rem+3.4vw,4.25rem)] font-semibold leading-[0.98] tracking-[-0.04em]">
+              Everything your money did.{" "}
+              <span className="serif italic text-slate">In one place.</span>
+            </h2>
+          </div>
+
+          <div className="mt-14 grid gap-4 md:grid-cols-6">
+            {/* Insights */}
+            <article className="tile reveal flex flex-col md:col-span-4 md:row-span-2 md:flex-row">
+              <div className="flex flex-1 flex-col p-7 sm:p-9">
+                <p className="eyebrow text-slate">Insights</p>
+                <h3 className="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">
+                  See what is shaping your money.
+                </h3>
+                <p className="mt-3 max-w-sm leading-relaxed text-night/65">
+                  A day-by-day calendar of money in and out, bills coming up,
+                  and how this month compares with the last.
+                </p>
+                <div className="mt-8 space-y-2.5 md:mt-auto">
+                  {[
+                    ["People", "Down 79%", true],
+                    ["Transport", "Down 73%", true],
+                    ["Essentials", "Up 17%", false],
+                  ].map(([k, v, good]) => (
+                    <div
+                      key={k as string}
+                      className="flex items-center justify-between rounded-xl bg-canvas px-4 py-2.5 text-sm"
+                    >
+                      <span className="font-medium">{k}</span>
+                      <span className={`font-semibold ${good ? "text-money-in" : "text-money-out"}`}>
+                        {v}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+              <div className="relative flex min-h-[26rem] flex-1 items-center justify-center overflow-hidden bg-gradient-to-b from-[#e8eef6] to-[#d7e1ee] px-6 py-10">
+                <Phone
+                  src="/screenshots/insights-day.jpg"
+                  alt="LipaBill Insights calendar showing daily money in and out for November"
+                  className="w-[15rem] rotate-[2deg] sm:w-[16.5rem]"
+                />
+              </div>
+            </article>
+
+            {/* Send */}
+            <article className="tile reveal md:col-span-2">
+              <div className="p-7">
+                <p className="eyebrow text-slate">Send &amp; pay</p>
+                <h3 className="mt-3 text-xl font-semibold tracking-tight">
+                  Confirm, then it moves.
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-night/65">
+                  Send to a person or pay a Paybill, till or Pochi on Kenya
+                  M-Pesa — even on weak data.
+                </p>
+                <Link href="/mpesa" className="mt-4 inline-block text-sm font-semibold text-slate hover:underline">
+                  Payments →
+                </Link>
+              </div>
+              <div className="relative h-44 overflow-hidden px-7">
+                <Phone
+                  src="/screenshots/send-money.jpg"
+                  alt="LipaBill send money sheet with M-Pesa and Airtel Money"
+                  className="mx-auto w-[12rem]"
+                />
+              </div>
+            </article>
+
+            {/* Passes */}
+            <article className="tile reveal md:col-span-2">
+              <div className="p-7">
+                <p className="eyebrow text-slate">Passes</p>
+                <h3 className="mt-3 text-xl font-semibold tracking-tight">
+                  The trip you already paid for.
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-night/65">
+                  SGR seats and event tickets sit with your history. Show the
+                  QR at the gate without data.
+                </p>
+                <Link href="/sgr" className="mt-4 inline-block text-sm font-semibold text-slate hover:underline">
+                  Passes →
+                </Link>
+              </div>
+              <div className="px-5 pb-6">
+                <Image
+                  src="/passes/pass-sgr-ticket.jpg"
+                  alt="SGR Madaraka Express pass, Nairobi to Mombasa"
+                  width={790}
+                  height={530}
+                  className="w-full rotate-[-2deg] rounded-xl shadow-[0_20px_40px_-24px_rgba(11,21,36,0.5)]"
+                  sizes="(min-width: 768px) 22rem, 90vw"
+                />
+              </div>
+            </article>
+
+            {/* Get paid */}
+            <article className="tile tile-night reveal md:col-span-2">
+              <div className="p-7">
+                <p className="eyebrow text-accent">Get paid</p>
+                <h3 className="mt-3 text-xl font-semibold tracking-tight">
+                  A QR so someone can pay you.
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-white/65">
+                  Share a code or link for your phone, till or paybill. Repeat
+                  a past payment in one tap.
+                </p>
+              </div>
+              <div className="flex justify-center pb-8">
+                <QrGlyph />
+              </div>
+            </article>
+
+            {/* Socials */}
+            <article className="tile reveal md:col-span-2">
+              <div className="p-7">
+                <p className="eyebrow text-slate">Socials</p>
+                <h3 className="mt-3 text-xl font-semibold tracking-tight">
+                  Share the handles you use.
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-night/65">
+                  WhatsApp, Instagram, TikTok and more — one code, and friends
+                  land on your page.
+                </p>
+                <Link href="/socials" className="mt-4 inline-block text-sm font-semibold text-slate hover:underline">
+                  Socials →
+                </Link>
+              </div>
+              <div className="flex flex-wrap gap-2 px-7 pb-8">
+                {["WhatsApp", "Instagram", "TikTok", "YouTube", "X", "Telegram", "LinkedIn"].map((s) => (
+                  <span key={s} className="rounded-full border border-rule bg-canvas px-3 py-1.5 text-xs font-medium">
+                    @{s.toLowerCase()}
+                  </span>
+                ))}
+              </div>
+            </article>
+
+            {/* Offline */}
+            <article className="tile reveal border-transparent bg-accent md:col-span-2">
+              <div className="flex h-full flex-col p-7">
+                <p className="eyebrow text-night/60">Weak data?</p>
+                <p className="serif mt-auto pt-10 text-[2.6rem] italic leading-[1] tracking-tight">
+                  Still works.
+                </p>
+                <p className="mt-3 text-sm leading-relaxed text-night/70">
+                  History, pay QR, socials and passes open from the phone.
+                  Send and Pay run on this device too.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      {/* ───────────── Countries (interactive) ───────────── */}
+      <RailsStage />
+
+      {/* ───────────── Privacy statement ───────────── */}
+      <section className="bg-canvas overflow-hidden px-5 py-24 sm:px-8 sm:py-32">
+        <div className="mx-auto grid max-w-7xl items-center gap-14 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)]">
+          <div className="reveal">
+            <p className="eyebrow text-slate">Private by design</p>
+            <h2 className="mt-4 text-[clamp(2.4rem,1.3rem+4.4vw,5.25rem)] font-semibold leading-[0.95] tracking-[-0.045em]">
+              Your ledger lives on{" "}
+              <span className="serif italic text-slate">your</span> phone.
+              <br />
+              <span className="text-night/30">Not in our cloud.</span>
+            </h2>
+            <div className="mt-12 grid gap-6 sm:grid-cols-3">
+              {[
+                ["No account", "There is no LipaBill login that holds your money story."],
+                ["Locked", "Fingerprint, face or phone PIN. Hide the balance until you tap."],
+                ["Yours to delete", "Uninstall, and the history leaves with the app."],
+              ].map(([t, b]) => (
+                <div key={t} className="border-t-2 border-night pt-4">
+                  <h3 className="font-semibold">{t}</h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-night/65">{b}</p>
+                </div>
+              ))}
+            </div>
+            <Link
+              href={legalPaths.privacy}
+              className="mt-10 inline-block text-sm font-semibold text-slate hover:underline"
+            >
+              Read the privacy policy →
+            </Link>
+          </div>
+          <div className="reveal relative mx-auto w-full max-w-sm">
+            <div aria-hidden className="absolute inset-x-[-10%] bottom-[-6%] top-[12%] rounded-[3rem] bg-night" />
+            <div aria-hidden className="absolute -right-4 top-[6%] h-28 w-28 rounded-full bg-accent" />
+            <Phone
+              src="/screenshots/unlock.jpg"
+              alt="LipaBill unlock screen: your payments, ready when you are"
+              className="relative mx-auto w-[16rem] rotate-[3deg]"
+              ratio="1080 / 1920"
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* ───────────── FAQ ───────────── */}
+      <section id="faq" className="scroll-mt-20 border-t border-rule bg-canvas-deep px-5 py-24 sm:px-8 sm:py-32">
+        <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
+          <div>
+            <p className="eyebrow text-slate">Questions</p>
+            <h2 className="mt-4 text-[clamp(2.25rem,1.4rem+3.4vw,4rem)] font-semibold leading-[0.98] tracking-[-0.04em]">
+              Straight <span className="serif italic text-slate">answers.</span>
+            </h2>
+            <p className="mt-5 max-w-sm leading-relaxed text-night/65">
+              Something else?{" "}
+              <Link href={legalPaths.support} className="font-semibold text-slate hover:underline">
+                Visit support
+              </Link>
+              .
+            </p>
+          </div>
+          <div className="divide-y divide-night/10 border-y border-night/10">
+            {homeFaqs.map((item, i) => (
+              <details key={item.question} className="faq group" open={i === 0}>
+                <summary className="flex items-center justify-between gap-6 py-6 text-lg font-semibold tracking-tight">
+                  {item.question}
+                  <span
+                    aria-hidden
+                    className="faq-icon flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-night/15 text-xl font-normal group-open:bg-accent group-open:border-accent"
+                  >
+                    +
+                  </span>
+                </summary>
+                <p className="max-w-2xl pb-7 pr-12 leading-relaxed text-night/70">{item.answer}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ───────────── Final CTA ───────────── */}
+      <section className="bg-canvas px-5 py-20 sm:px-8 sm:py-24">
+        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[2.5rem] bg-night px-7 py-16 text-white sm:px-14 sm:py-20">
+          <div
+            aria-hidden
+            className="absolute -right-24 -top-24 h-[28rem] w-[28rem] rounded-full bg-[radial-gradient(circle,rgba(242, 212, 138,0.35),transparent_65%)]"
+          />
+          <div className="relative grid gap-12 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:items-end">
+            <div>
+              <h2 className="text-[clamp(2.6rem,1.4rem+5vw,5.5rem)] font-semibold leading-[0.92] tracking-[-0.045em]">
+                See where it <span className="serif italic text-accent">went.</span>
+                <br />
+                Then move.
+              </h2>
+              <p className="mt-6 max-w-lg text-lg leading-relaxed text-white/65">
+                Free on Google Play for Android in Kenya, Tanzania, Uganda and
+                Rwanda. Send and Pay run on Kenya M-Pesa.
+              </p>
+              <div className="mt-9">
+                <PlayStoreButton tone="onDark" />
+              </div>
+            </div>
+            <div id="notify" className="scroll-mt-24 rounded-[1.5rem] bg-white p-6 text-night">
+              <p className="font-semibold">Product notes, now and then</p>
+              <p className="mt-1 text-sm text-night/60">
+                New countries and features. No spam.
+              </p>
+              <NotifyForm className="mt-5" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <SiteFooter showCta={false} />
     </main>
   );
 }
 
-function Feature({
-  label,
-  title,
-  body,
-  href,
-}: {
-  label: string;
-  title: string;
-  body: string;
-  href?: string;
-}) {
+function HeroVisual() {
   return (
-    <div>
-      <p className="text-xs font-medium uppercase tracking-[0.16em] text-blue">
-        {label}
-      </p>
-      <h3 className="mt-2 text-xl font-semibold tracking-tight text-ink">{title}</h3>
-      <p className="mt-3 leading-relaxed text-ink-soft">{body}</p>
-      {href ? (
-        <Link
-          href={href}
-          className="mt-3 inline-block text-sm font-medium text-blue hover:underline"
-        >
-          Read more
-        </Link>
-      ) : null}
+    <div className="relative mx-auto h-[34rem] w-full max-w-[34rem] sm:h-[40rem]">
+      {/* Backdrop disc */}
+      <div aria-hidden className="absolute left-1/2 top-1/2 h-[30rem] w-[30rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[linear-gradient(150deg,#4a6d80_0%,var(--teal)_45%,var(--night)_100%)] sm:h-[36rem] sm:w-[36rem]" />
+      <div
+        aria-hidden
+        className="absolute left-1/2 top-1/2 h-[30rem] w-[30rem] -translate-x-1/2 -translate-y-1/2 rounded-full sm:h-[36rem] sm:w-[36rem]"
+        style={{
+          background:
+            "repeating-radial-gradient(circle at center, transparent 0 46px, rgba(255,255,255,0.05) 46px 47px)",
+        }}
+      />
+
+      {/* Back phone */}
+      <Phone
+        src="/screenshots/insights-overview.jpg"
+        alt=""
+        className="absolute right-[2%] top-[14%] w-[11rem] rotate-[9deg] opacity-95 sm:w-[13rem]"
+      />
+      {/* Front phone */}
+      <Phone
+        src="/screenshots/home-ledger.jpg"
+        alt="LipaBill home screen with an M-Pesa card, Send, Pay, Insights and Passes"
+        className="absolute left-1/2 top-1/2 w-[14.5rem] -translate-x-[58%] -translate-y-1/2 rotate-[-3deg] sm:w-[17rem]"
+        priority
+      />
+
+      {/* SMS note */}
+      <div className="note bob absolute left-[-2%] top-[6%] z-20 hidden w-[15rem] p-3.5 sm:block" style={{ ["--r" as string]: "-4deg" }}>
+        <div className="flex items-center gap-2">
+          <span className="flex h-6 w-6 items-center justify-center rounded-full bg-night text-[0.55rem] font-bold text-white">MP</span>
+          <p className="text-[0.7rem] font-semibold">MPESA · text</p>
+        </div>
+        <p className="mt-2 font-mono text-[0.68rem] leading-snug text-night/70">
+          Confirmed. Ksh2,500.00 sent to MAMA W. on 3/11/26…
+        </p>
+      </div>
+
+      {/* Sorted note */}
+      <div className="note bob bob-2 absolute right-[-3%] top-[58%] z-20 w-[13.5rem] p-3" style={{ ["--r" as string]: "3deg" }}>
+        <div className="flex items-center gap-3">
+          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#f6e7c6] text-sm" aria-hidden>♥</span>
+          <div className="min-w-0 flex-1">
+            <p className="text-sm font-semibold">Family</p>
+            <p className="text-[0.7rem] text-night/55">Sorted automatically</p>
+          </div>
+          <p className="text-sm font-semibold tabular-nums">−2,500</p>
+        </div>
+      </div>
+
+      {/* Pass note */}
+      <div className="note bob bob-3 absolute bottom-[3%] left-[2%] z-20 flex items-center gap-3 p-3 pr-4" style={{ ["--r" as string]: "-2deg" }}>
+        <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-accent text-sm font-bold" aria-hidden>▤</span>
+        <div>
+          <p className="text-sm font-semibold">NBO → MSA</p>
+          <p className="text-[0.7rem] text-night/55">Pass opens offline</p>
+        </div>
+      </div>
     </div>
   );
 }
 
-const heroPhones: {
+function Phone({
+  src,
+  alt,
+  className = "",
+  priority = false,
+  ratio,
+}: {
   src: string;
   alt: string;
-  rotate: number;
-  className: string;
-  priority?: boolean;
-}[] = [
-  {
-    src: "/screenshots/insights-day.jpg",
-    alt: "LipaBill Insights — day by day calendar",
-    rotate: -12,
-    className: "left-[0%] top-[14%] z-10 w-[40%]",
-  },
-  {
-    src: "/screenshots/send-money.jpg",
-    alt: "LipaBill Send money — pick M-Pesa or Airtel Money",
-    rotate: -4,
-    className: "left-[18%] top-[9%] z-20 w-[40%]",
-  },
-  {
-    src: "/screenshots/insights-overview.jpg",
-    alt: "LipaBill Insights — coming up and compared with last period",
-    rotate: 11,
-    className: "left-[58%] top-[12%] z-10 w-[40%]",
-  },
-  {
-    src: "/screenshots/home-ledger.jpg",
-    alt: "LipaBill home — M-Pesa card, send, pay, insights, and passes",
-    rotate: 0,
-    className: "left-[34%] top-[2%] z-30 w-[44%]",
-    priority: true,
-  },
-];
-
-/** Same 4-phone fan as the Open Graph share card. */
-function PhoneFan() {
-  return (
-    <div
-      className="relative mx-auto aspect-[5/4] w-full"
-      role="img"
-      aria-label="LipaBill on four screens: home, send money, and Insights"
-    >
-      {heroPhones.map((phone) => (
-        <div
-          key={phone.src}
-          className={`absolute ${phone.className}`}
-          style={{ transform: `rotate(${phone.rotate}deg)` }}
-        >
-          <div className="overflow-hidden rounded-[1.55rem] border-[0.28rem] border-[#1a1a1a] bg-[#1a1a1a] shadow-[0_28px_60px_-24px_rgba(15,28,51,0.55)]">
-            <div className="relative aspect-[9/19.2]">
-              <Image
-                src={phone.src}
-                alt={phone.alt}
-                fill
-                priority={phone.priority === true}
-                className="object-cover object-top"
-                sizes="(min-width: 1280px) 12rem, 40vw"
-              />
-            </div>
-          </div>
-        </div>
-      ))}
-    </div>
-  );
-}
-
-function TicketIllustration() {
-  return (
-    <div className="mt-3 overflow-hidden rounded-2xl border border-line bg-gradient-to-br from-sky-soft to-white p-3">
-      <div className="flex gap-3">
-        <div className="flex h-14 w-11 shrink-0 flex-col items-center justify-center rounded-lg bg-blue text-white">
-          <span className="text-[0.55rem] font-medium uppercase opacity-80">
-            Pass
-          </span>
-          <span className="mt-0.5 text-base font-semibold leading-none">QR</span>
-        </div>
-        <div className="min-w-0 flex-1 space-y-2 py-1">
-          <div className="h-2.5 w-[70%] rounded-full bg-ink/15" />
-          <div className="h-2 w-[90%] rounded-full bg-ink/10" />
-          <div className="h-2 w-[50%] rounded-full bg-ink/10" />
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function StepCard({
-  n,
-  title,
-  body,
-  className = "",
-  tilt = "0deg",
-}: {
-  n: string;
-  title: string;
-  body: string;
   className?: string;
-  tilt?: string;
+  priority?: boolean;
+  ratio?: string;
 }) {
   return (
-    <div
-      className={`float-card flex gap-3 p-3 ${className}`}
-      style={{ ["--tilt" as string]: tilt }}
-    >
-      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-sky text-sm font-semibold text-blue">
-        {n}
-      </span>
-      <div className="min-w-0">
-        <p className="text-sm font-semibold text-ink">{title}</p>
-        <p className="mt-0.5 text-xs leading-snug text-mute">{body}</p>
+    <div className={`device ${className}`} aria-hidden={alt === "" ? true : undefined}>
+      <div className="device-screen" style={ratio ? { aspectRatio: ratio } : undefined}>
+        <Image
+          src={src}
+          alt={alt}
+          fill
+          priority={priority}
+          className="object-cover object-top"
+          sizes="(min-width: 1024px) 18rem, 60vw"
+        />
       </div>
     </div>
   );
 }
 
+function QrGlyph() {
+  // Decorative QR-like pattern (not scannable).
+  const cells = "1111111010111111100000101101000001101110100110101110110111010011010111011011101001101011101100000101011000001111111010101111111000000001100000000110101110011010110101001101110110010010110101101110100100011010011001011100111010000000011011010011111110101110101010000010011001000101011101011010111011101110110001001101011101010101101000001011100110010111111101011010011".split("");
+  const size = 21;
+  return (
+    <div className="rounded-2xl bg-white p-3 shadow-[0_20px_40px_-20px_rgba(0,0,0,0.6)]" aria-hidden>
+      <div className="grid gap-0" style={{ gridTemplateColumns: `repeat(${size}, 0.4rem)` }}>
+        {Array.from({ length: size * size }, (_, i) => (
+          <span key={i} className={`h-[0.4rem] w-[0.4rem] ${cells[i % cells.length] === "1" ? "bg-night" : ""}`} />
+        ))}
+      </div>
+    </div>
+  );
+}

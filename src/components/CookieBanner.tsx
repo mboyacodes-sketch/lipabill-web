@@ -94,7 +94,7 @@ export function CookieBanner() {
           </button>
           <button
             type="button"
-            className="rounded-xl bg-blue px-4 py-2.5 text-sm font-medium text-white hover:bg-blue-deep"
+            className="rounded-xl bg-night px-4 py-2.5 text-sm font-medium text-white hover:bg-slate"
             onClick={() => choose("all")}
           >
             Accept
