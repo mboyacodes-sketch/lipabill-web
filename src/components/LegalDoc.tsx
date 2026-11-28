@@ -18,14 +18,19 @@ export function LegalDoc({
   title,
   description,
   path,
+  updated,
   children,
 }: {
   kicker: string;
   title: string;
   description: string;
   path: string;
+  /** Per-page date when this document changed after the shared legal date. */
+  updated?: { iso: string; label: string };
   children: ReactNode;
 }) {
+  const updatedIso = updated?.iso ?? legal.updatedIso;
+  const updatedLabel = updated?.label ?? legal.updatedLabel;
   return (
     <PageShell
       jsonLd={{
@@ -34,7 +39,7 @@ export function LegalDoc({
         name: `${title} — LipaBill`,
         url: absoluteUrl(path),
         description,
-        dateModified: legal.updatedIso,
+        dateModified: updatedIso,
         isPartOf: { "@id": absoluteUrl("/#website") },
         about: { "@id": absoluteUrl("/#app") },
       }}
@@ -47,7 +52,7 @@ export function LegalDoc({
           {title}
         </h1>
         <p className="mt-3 text-sm text-mute">
-          Last updated: {legal.updatedLabel}
+          Last updated: {updatedLabel}
         </p>
         <div className="prose-lipa mt-10 space-y-8 text-[1.05rem] leading-relaxed text-ink-soft">
           {children}

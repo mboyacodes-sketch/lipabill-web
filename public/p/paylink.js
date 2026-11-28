@@ -239,7 +239,8 @@
       body = trimmed;
     }
     var clean = body.split("?")[0].split("#")[0].replace(/^\/+|\/+$/g, "").split("/")[0];
-    if (clean.length < 8 || clean.length > 40) return null;
+    // v1–v3 are ≤ 40 chars; v4 (encrypted, server-decoded) is up to ~105.
+    if (clean.length < 8 || clean.length > 120) return null;
     for (var i = 0; i < clean.length; i++) {
       if (ALPHABET.indexOf(clean.charAt(i)) < 0) return null;
     }

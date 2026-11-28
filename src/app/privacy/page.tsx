@@ -28,6 +28,7 @@ export default function PrivacyPage() {
       title="Your money stays on your phone"
       description={description}
       path="/privacy"
+      updated={{ iso: "2026-11-28", label: "28 November 2026" }}
     >
       <p>
         LipaBill is built so your payments, history, and tickets live on this
@@ -136,6 +137,14 @@ export default function PrivacyPage() {
           views and pay-link events (opened, copy, open M-Pesa / app). Pay-link
           tokens and payment details are not recorded. Cookies: see the{" "}
           <Link href="/cookies">cookie policy</Link>.
+        </p>
+        <p>
+          Newer payment links keep the phone, till, or paybill encrypted so it
+          can’t be read from the link itself, from chat previews, or from
+          server logs. Only lipabill.app can open them. When you open one —
+          on this website or in the app — the link is sent to lipabill.app,
+          which decrypts it and sends the details back to show you. We do not
+          store or log the link or what it contains.
         </p>
       </section>
 

@@ -37,5 +37,90 @@
       "token": "yJQLB3qDyJXDULjBVAQJDe8pDppO86JbHWAR",
       "rotating": true
     }
-  ]
+  ],
+  "v4": {
+    "_note": "TEST-ONLY key (kid 200). Public on purpose so Kotlin and Node can cross-check. Production refuses kid 200.",
+    "kid": 200,
+    "publicKeyHex": "04b6eba43cb779dd59328c611962ec0ec8c6a1b7efbfc60d97023895a89275355fcd3232a0115c72f00c02cc92d265e19a50ab8f31e3ec3f7a27d72c1c53825a6b",
+    "privateKey": "JKeqimtd7h3dOIzLs0c3N8g2LDPZhJGZYfSPcv33a4M",
+    "cases": [
+      {
+        "kind": "PHONE",
+        "identifier": "0712345678",
+        "account": null,
+        "amountShillings": 1500,
+        "token": "16pIYsqVd7Hkm4DC6RcHIAsF66rC7o08XBK6CyiVJxWfbE20KAMoJv8kytTKluFbN87DnFWXoAtUpew8W9ZMl8"
+      },
+      {
+        "kind": "PHONE",
+        "identifier": "0712345678",
+        "account": null,
+        "amountShillings": null,
+        "token": "16pIGq0ZsN7nkXO6Y7cJ7A2WOFn2EiXv8EEhB74EshwTGidQiGK2dJuVivPavFrU2jTzRDkG9PIzaZtk4fJReZ"
+      },
+      {
+        "kind": "TILL",
+        "identifier": "400200",
+        "account": null,
+        "amountShillings": 250,
+        "token": "16pJ4tRSWrhwfkzBK70eZRSgmeZPy51abyyLdUrGcKjKOHLqcYGCBFlbIMmyi2BhmfwWOLRTziWzpbTVZyUrGU"
+      },
+      {
+        "kind": "PAYBILL",
+        "identifier": "888880",
+        "account": "Shop12",
+        "amountShillings": null,
+        "token": "1QjEFKPqjtMPLKka5ClmYzsqvvqsBAAoUUdRAwYvpRmptuoE3W1Cnp6wAWoCvx6x31sytglxsqXhxLvD9HUbjvG7u7jsY0"
+      },
+      {
+        "kind": "PAYBILL",
+        "identifier": "247247",
+        "account": "ACC123456789",
+        "amountShillings": 99999,
+        "token": "1qNy4tuSYmtPaENboy0C6JqOgDeaS3REQ41HZDiYl5nAB5JhZG0B175sEnlcho8HPW4ArGCC9Ipj9YoW0KNiTVrc7fAKUYhyBnTKQQ"
+      },
+      {
+        "kind": "PHONE",
+        "identifier": "0712345678",
+        "account": null,
+        "amountShillings": 200,
+        "token": "16pHuwtUsq8VIBC9EHKH5XOp06hkM1qkjuksXHYuIKWqaYvEPzCmeEQdLK6tI6q6p2oCnI9CI2VRYvFfsgAuy8",
+        "rotating": true
+      }
+    ],
+    "fromApp": [
+      {
+        "kind": "PHONE",
+        "identifier": "0712345678",
+        "account": null,
+        "amountShillings": 1500,
+        "token": "16pHm8VBSwG01ysRZXfcfNxUmPHX6jJLTw0E0x7sSBCAElkbiicLLRw3zIw4wB7O3mTOyB4k1oC36RJmocEhqq",
+        "fromApp": true
+      },
+      {
+        "kind": "TILL",
+        "identifier": "400200",
+        "account": null,
+        "amountShillings": 1500,
+        "token": "16pJCKwjpnANr8UmLl0366rbSYvETaoRaAUk283R4Xk71Y9hRudVEIuuwaW5uu0MQz7emo6y2OgMdwCIkh3CLN",
+        "fromApp": true
+      },
+      {
+        "kind": "PAYBILL",
+        "identifier": "888880",
+        "account": "Shop12",
+        "amountShillings": 1500,
+        "token": "1QjEk8DO95djN6nmMRzghOV6pvji56XFpJ4SzXlsJ1wFKdhwPqiznxoxrcdMtZTHTtolJhzMrSFXl2wi5EyMgCRttmK3vg",
+        "fromApp": true
+      },
+      {
+        "kind": "PAYBILL",
+        "identifier": "247247",
+        "account": "ACC123456789",
+        "amountShillings": 1500,
+        "token": "1qNxqXbAdL4waYqMgLRqkVfsQxTZyixn1zTB0VevsTClvwI7ukjLJM3APyA9gAekZbtEVZtK9JF0Lv6OEubWNPM2jpX1BUkvaF7Qyv",
+        "fromApp": true
+      }
+    ]
+  }
 }

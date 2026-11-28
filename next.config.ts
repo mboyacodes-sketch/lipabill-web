@@ -12,9 +12,12 @@ const baseSecurityHeaders = [
 ];
 
 /**
- * Pay-link route + legacy static /p/index.html.
+ * Legacy static pay-link page (/p, /p/index.html). The React /p/{token}
+ * route gets a stricter per-request nonce CSP from src/proxy.ts.
  * frame-ancestors 'none' — React landing is not iframed; blocks clickjacking.
  */
+const isProd = process.env.NODE_ENV === "production";
+
 const paylinkCsp = [
   "default-src 'self'",
   "base-uri 'self'",
@@ -23,10 +26,13 @@ const paylinkCsp = [
   "img-src 'self' data:",
   "font-src 'self' https://fonts.gstatic.com",
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-  "script-src 'self' 'unsafe-inline'",
+  // React dev uses eval() for callstacks; production never does.
+  isProd ? "script-src 'self' 'unsafe-inline'" : "script-src 'self' 'unsafe-inline' 'unsafe-eval'",
   "connect-src 'self'",
   "form-action 'self'",
-  "upgrade-insecure-requests",
+  // Production only: Safari applies this to http://localhost (and LAN IPs),
+  // rewriting dev assets to https:// so /p/… loads unstyled with dead buttons.
+  ...(isProd ? ["upgrade-insecure-requests"] : []),
 ].join("; ");
 
 const nextConfig: NextConfig = {
@@ -49,8 +55,13 @@ const nextConfig: NextConfig = {
         source: "/p",
         headers: [{ key: "Content-Security-Policy", value: paylinkCsp }],
       },
+      // `/p/{token}` (React) gets a per-request nonce CSP from src/proxy.ts.
       {
-        source: "/p/:path*",
+        source: "/p/index.html",
+        headers: [{ key: "Content-Security-Policy", value: paylinkCsp }],
+      },
+      {
+        source: "/p/paylink.js",
         headers: [{ key: "Content-Security-Policy", value: paylinkCsp }],
       },
       {

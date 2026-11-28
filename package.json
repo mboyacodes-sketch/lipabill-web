@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "verify:paylink": "node scripts/verify-paylink-fixtures.mjs"
+    "verify:paylink": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/verify-paylink-fixtures.mjs"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",

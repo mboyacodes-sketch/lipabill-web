@@ -12,7 +12,7 @@ export const PLAY_STORE_URL =
 const TOKEN_ALPHABET =
   "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
 
-/** Same rules as paylink.js tokenFrom — base62, length 8–40. */
+/** Same rules as paylink.js tokenFrom — base62, length 8–120 (v4 is long). */
 export function sanitizePayToken(raw: string | null | undefined): string | null {
   const trimmed = (raw || "").trim();
   if (!trimmed) return null;
@@ -32,7 +32,7 @@ export function sanitizePayToken(raw: string | null | undefined): string | null 
     body = trimmed;
   }
   const clean = body.split("?")[0].split("#")[0].replace(/^\/+|\/+$/g, "").split("/")[0];
-  if (clean.length < 8 || clean.length > 40) return null;
+  if (clean.length < 8 || clean.length > 120) return null;
   for (const ch of clean) {
     if (!TOKEN_ALPHABET.includes(ch)) return null;
   }

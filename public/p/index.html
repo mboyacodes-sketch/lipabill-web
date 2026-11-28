@@ -522,6 +522,12 @@
       }
 
       var target = PayLinkWeb.parse(token) || PayLinkWeb.parse("https://lipabill.app/p/" + token);
+      // v4 links are encrypted to the server key — hand them to /p/{token}.
+      var clean = PayLinkWeb.tokenFrom(token);
+      if (!target && clean && clean.length > 40) {
+        location.replace("/p/" + clean);
+        return;
+      }
       if (!target) {
         show(err);
       } else {

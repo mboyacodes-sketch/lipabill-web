@@ -1,12 +1,23 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { CookieBanner } from "@/components/CookieBanner";
 import { LiveBanner } from "@/components/LiveBanner";
 
+/**
+ * Shared links (`/p/…` pay links, `/s/…` social links) are opened by someone
+ * mid-task — keep the Play promo and cookie bar off them so nothing covers
+ * the payment details or buttons.
+ */
+function isLinkLanding(pathname: string | null) {
+  return !!pathname && /^\/(p|s)(\/|$)/.test(pathname);
+}
+
 /** Play live card sits above the cookie bar so it is never covered. */
 export function SiteDock() {
   const ref = useRef<HTMLDivElement>(null);
+  const hidden = isLinkLanding(usePathname());
 
   useEffect(() => {
     const el = ref.current;
@@ -24,7 +35,9 @@ export function SiteDock() {
       observer.disconnect();
       document.body.style.paddingBottom = "";
     };
-  }, []);
+  }, [hidden]);
+
+  if (hidden) return null;
 
   return (
     <div
