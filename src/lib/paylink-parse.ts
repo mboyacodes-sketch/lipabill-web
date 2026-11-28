@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import vm from "node:vm";
 import { maskCode, maskPayIdentifier } from "@/lib/paylink-mask";
+import { decodeV4 } from "@/lib/paylink-v4";
 
 export type PayLinkKind = "PHONE" | "TILL" | "PAYBILL";
 
@@ -43,10 +44,13 @@ export function parsePayToken(token: string, nowMillis?: number): PayLinkTarget 
   const clean = token?.trim();
   if (!clean) return null;
   const api = loadPayLinkWeb();
-  return (
+  const legacy =
     api.parse(clean, nowMillis) ||
-    api.parse(`https://lipabill.app/p/${clean}`, nowMillis)
-  );
+    api.parse(`https://lipabill.app/p/${clean}`, nowMillis);
+  if (legacy) return legacy;
+  // v4: encrypted destination, only this server holds the key.
+  const v4Token = api.tokenFrom(clean) ?? api.tokenFrom(`https://lipabill.app/p/${clean}`);
+  return v4Token ? decodeV4(v4Token, nowMillis) : null;
 }
 
 export function payLinkPreview(target: PayLinkTarget | null): {
