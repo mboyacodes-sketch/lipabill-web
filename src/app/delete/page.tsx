@@ -4,7 +4,7 @@ import { PageShell } from "@/components/PageShell";
 import { absoluteUrl, deleteDataPath, site } from "@/lib/site";
 
 const description =
-  "How to delete LipaBill data: uninstall the Android app to remove your on-device money picture, and email us to remove a launch-list address.";
+  "How to delete LipaBill data: uninstall the Android or iOS app to remove your on-device money picture, and email us to remove a launch-list address.";
 
 const deleteMail = `mailto:${site.email}?subject=${encodeURIComponent(
   "LipaBill data deletion request"
@@ -47,11 +47,12 @@ export default function DeleteDataPage() {
         <h1 className="mt-3 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
           Delete your LipaBill data
         </h1>
-        <p className="mt-3 text-sm text-mute">Last updated: 28 October 2026</p>
+        <p className="mt-3 text-sm text-mute">Last updated: 30 November 2026</p>
         <p className="mt-4 text-[1.05rem] leading-relaxed text-ink-soft">
           This page is for the LipaBill Android app (Google Play:
-          com.lipabill.app) and this website, lipabill.app. There is no LipaBill
-          cloud account that holds your money picture. Follow the steps below.
+          com.lipabill.app), the iOS app (app.lipabill.ios), and this website,
+          lipabill.app. There is no LipaBill cloud account that holds your money
+          picture. Follow the steps below.
         </p>
 
         <section className="mt-10 rounded-2xl border border-line bg-sky-soft/50 p-6 sm:p-8">
@@ -61,11 +62,12 @@ export default function DeleteDataPage() {
           <ol className="mt-4 list-decimal space-y-4 pl-5 text-[1.05rem] leading-relaxed text-ink">
             <li>
               <strong>On your phone (this removes almost everything).</strong>{" "}
-              Uninstall LipaBill, or go to Android Settings → Apps → LipaBill →
-              Storage → Clear storage. That deletes your on-device ledger,
-              confirmation history, tickets, settings, and app lock on that
-              device. LipaBill does not keep a copy. This is immediate — there
-              is no extra retention period.
+              Uninstall LipaBill. On Android you can also go to Settings → Apps
+              → LipaBill → Storage → Clear storage. On iPhone, deleting the app
+              removes the on-device ledger. That deletes your ledger, confirmation
+              history, tickets, settings, and app lock on that device. LipaBill
+              does not keep a copy. This is immediate — there is no extra
+              retention period.
             </li>
             <li>
               <strong>If you left an email on this website.</strong> Email{" "}

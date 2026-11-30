@@ -28,16 +28,17 @@ export default function PrivacyPage() {
       title="Your money stays on your phone"
       description={description}
       path="/privacy"
-      updated={{ iso: "2026-11-28", label: "28 November 2026" }}
+      updated={{ iso: "2026-11-30", label: "30 November 2026" }}
     >
       <p>
         LipaBill is built so your payments, history, and tickets live on this
         device — not in a LipaBill cloud account. This page is the privacy
-        policy for the Android app ({legal.packageId}) and {site.url}. It is
-        meant to meet the Kenya Data Protection Act, 2019, and Google Play
-        Data Safety rules. Data that never leaves your phone (including
-        confirmation SMS and your ledger) is not “collected” under Play’s
-        definition. Product analytics and crash reports sent to Google are.
+        policy for the Android app ({legal.packageId}), the iOS app (
+        {legal.iosBundleId}), and {site.url}. It is meant to meet the Kenya
+        Data Protection Act, 2019, and Google Play Data Safety rules. Data that
+        never leaves your phone (including confirmation SMS and your ledger) is
+        not “collected” under Play’s definition. Product analytics and crash
+        reports sent to Google are.
       </p>
 
       <section>
@@ -79,6 +80,24 @@ export default function PrivacyPage() {
       </section>
 
       <section>
+        <h2>iPhone (iOS)</h2>
+        <p>
+          On iPhone, Apple does not let a normal App Store app read your SMS
+          inbox. LipaBill never asks for SMS access on iOS. Instead, you choose
+          which confirmations to share into the app (Share Sheet) or paste, or
+          you add a transaction by hand. The same on-device encrypted ledger,
+          tickets, receive QR, and assisted Send / Pay copy-details flows apply.
+          LipaBill does not dial USSD, does not collect your M-Pesa PIN, and
+          does not upload confirmation text off this iPhone.
+        </p>
+        <p>
+          Optional Face ID / device passcode locks the app on this phone.
+          Camera is used only when you scan a ticket or pay QR. Contacts use
+          the system picker only — LipaBill does not copy your address book.
+        </p>
+      </section>
+
+      <section>
         <h2>Permissions you may see</h2>
         <p>
           You decide what to allow. Turning a permission off limits the
@@ -89,15 +108,17 @@ export default function PrivacyPage() {
         </p>
         <ul>
           <li>
-            <strong>SMS</strong> — local ledger from confirmation messages
-            for the wallets you pick. Other messages, including OTPs, are not
-            kept as your ledger. Deny SMS and history stays empty. You can
-            add or remove providers in Settings.
+            <strong>SMS</strong> (Android) — local ledger from confirmation
+            messages for the wallets you pick. Other messages, including OTPs,
+            are not kept as your ledger. Deny SMS and history stays empty. You
+            can add or remove providers in Settings. On iPhone there is no SMS
+            permission — use Share, paste, or manual entry instead.
           </li>
           <li>
-            <strong>Phone</strong> — used when you start a Send, Pay, or
-            Repeat payment you confirm (including choosing a Safaricom SIM on
-            dual-SIM phones).
+            <strong>Phone</strong> (Android) — used when you start a Send, Pay,
+            or Repeat payment you confirm (including choosing a Safaricom SIM on
+            dual-SIM phones). On iPhone, assisted Send / Pay only copy details
+            for you to finish in your wallet app.
           </li>
           <li>
             <strong>Contacts</strong> — optional. Helps you pick someone you
