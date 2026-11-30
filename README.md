@@ -31,9 +31,11 @@ Cleartext `http://` pay URLs are rejected; only `https://` and `lipabill://`.
 Request → Socials QRs share `https://lipabill.app/s/…` so chats get a LipaBill
 card; the landing continues to Instagram / WhatsApp / etc.
 
-`public/.well-known/assetlinks.json` lists the Play release + debug certs for
-App Links (`https://lipabill.app/p/`). Golden decode vectors live in
-`scripts/paylink/fixtures.json` (not publicly served).
+`/.well-known/assetlinks.json` lists the Play release + debug certs for
+App Links (`https://lipabill.app/p/`). `/.well-known/apple-app-site-association`
+lists the iOS Universal Links app ID for `/p/*` and `/s/*` (set
+`APPLE_TEAM_ID` / optional `APPLE_BUNDLE_ID` on the host). Golden decode
+vectors live in `scripts/paylink/fixtures.json` (not publicly served).
 
 ```bash
 npm run verify:paylink
