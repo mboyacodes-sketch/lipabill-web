@@ -98,8 +98,8 @@ export function SiteFooter({ showCta = true }: { showCta?: boolean }) {
           <p>
             LipaBill is a Kenya product. Not a bank, not an e-money issuer, and
             not a Central Bank of Kenya authorised payment service provider.
-            Not affiliated with Safaricom, M-Pesa, Airtel, KCB, Kenya Railways,
-            or Google. Contact{" "}
+            Not affiliated with Safaricom, M-Pesa, Airtel, KCB, telebirr, Ethio
+            telecom, Kenya Railways, or Google. Contact{" "}
             <a className="text-sky hover:text-white" href={`mailto:${site.email}`}>
               {site.email}
             </a>

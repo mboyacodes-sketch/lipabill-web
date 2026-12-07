@@ -5,15 +5,16 @@ export const site = {
   locale: "en_KE",
   title: "LipaBill — Your money has a story. See it clearly.",
   description:
-    "Rent, family, a night out, the train you already booked. LipaBill is a local-first money tracker for Kenya, Tanzania, Uganda, and Rwanda on Google Play — the ledger stays on this phone, then you can send, pay, or show the code even when data is weak. Send and Pay still run on Kenya M-Pesa.",
+    "Rent, family, a night out, the train you already booked. LipaBill is a local-first money tracker for Kenya, Tanzania, Uganda, Rwanda, and Ethiopia on Google Play — the ledger stays on this phone, then you can send, pay, or show the code even when data is weak. Send and Pay still run on Kenya M-Pesa.",
   shortDescription:
     "Your money has a story. See it clearly — then send, pay, share a social code, or show a pass. No account — use what you already have.",
   keywords: [
     "LipaBill",
     "East Africa money tracker",
     "local first finance Android",
-    "mobile money Kenya Tanzania Uganda Rwanda",
+    "mobile money Kenya Tanzania Uganda Rwanda Ethiopia",
     "money management Android Kenya",
+    "telebirr ledger Ethiopia",
     "Send money Android Kenya",
     "Paybill till Pochi",
     "LipaBill socials QR",
@@ -27,6 +28,30 @@ export const site = {
 /** Public release date (schema.org / Play messaging). */
 export const launchDayIso = "2026-11-06";
 
+/** Countries live on Google Play — keep in sync with Android AppRegion. */
+export const liveCountryNames = [
+  "Kenya",
+  "Tanzania",
+  "Uganda",
+  "Rwanda",
+  "Ethiopia",
+] as const;
+
+export const liveCountryCodes = ["KE", "TZ", "UG", "RW", "ET"] as const;
+
+/** "Kenya, Tanzania, Uganda, Rwanda, and Ethiopia" */
+export function liveCountriesPhrase(): string {
+  const names = [...liveCountryNames];
+  if (names.length <= 1) return names[0] ?? "";
+  const last = names[names.length - 1];
+  return `${names.slice(0, -1).join(", ")}, and ${last}`;
+}
+
+/** "Kenya · Tanzania · Uganda · Rwanda · Ethiopia" */
+export function liveCountriesDot(): string {
+  return liveCountryNames.join(" · ");
+}
+
 export const playStore = {
   url: "https://play.google.com/store/apps/details?id=com.lipabill.app",
 } as const;
@@ -34,10 +59,55 @@ export const playStore = {
 export const launchLiveCopy = {
   badge: "Live",
   line: "LipaBill is on Google Play.",
-  detail:
-    "Kenya, Tanzania, Uganda, and Rwanda on Android. See where the money went on this phone — not in a LipaBill cloud. Send and Pay still run on Kenya M-Pesa.",
+  detail: `${liveCountriesPhrase()} on Android. See where the money went on this phone — not in a LipaBill cloud. Send and Pay still run on Kenya M-Pesa.`,
   cta: "Get the app",
 } as const;
+
+/**
+ * Homepage hero + dock banner highlight for Ethiopia going live.
+ * Active for one week from 7 Dec 2026 (EAT); then the default multi-country hero returns.
+ */
+export const ethiopiaLiveHero = {
+  id: "ethiopia-live-2026-12",
+  /** Inclusive start (Africa/Nairobi). */
+  startsAt: "2026-12-07T00:00:00+03:00",
+  /** Exclusive end — one week later. */
+  endsAt: "2026-12-14T00:00:00+03:00",
+  badge: "Now live",
+  kicker: "Ethiopia · Google Play",
+  headline: "Ethiopia",
+  headlineRest: "is on LipaBill.",
+  support:
+    "telebirr, M-Pesa, CBE, Awash, Dashen, Abyssinia — one ledger on this phone. Free on Google Play.",
+  stats: [
+    ["Addis", "and beyond"],
+    ["telebirr", "plus the banks"],
+    ["On-device", "ledger stays here"],
+  ] as const,
+  bannerLine: "Ethiopia is on LipaBill.",
+  bannerDetail:
+    "telebirr, M-Pesa, CBE, Awash, Dashen and Abyssinia — your money story on this phone. Kenya, Tanzania, Uganda and Rwanda stay live.",
+  /** @deprecated use badge / bannerLine */
+  countries: "Ethiopia",
+  line: "Ethiopia is on LipaBill.",
+  detail:
+    "telebirr, M-Pesa, CBE, Awash, Dashen and Abyssinia — your money story on this phone. Kenya, Tanzania, Uganda and Rwanda stay live.",
+} as const;
+
+export type TimedPromo = {
+  startsAt: string;
+  endsAt: string;
+};
+
+export function isTimedPromoActive(
+  promo: TimedPromo,
+  now: number = Date.now()
+): boolean {
+  const start = Date.parse(promo.startsAt);
+  const end = Date.parse(promo.endsAt);
+  if (Number.isNaN(start) || Number.isNaN(end)) return false;
+  return now >= start && now < end;
+}
 
 /** Play Console “Delete data URL” — https://lipabill.app/delete */
 export const deleteDataPath = "/delete";
@@ -46,8 +116,7 @@ export const deleteDataPath = "/delete";
 export const homeFaqs = [
   {
     question: "What is LipaBill?",
-    answer:
-      "LipaBill is a local-first money tracker: where it went, what keeps costing you, and the next move — send, pay, get paid, share a social code, or show the ticket you already bought. It is not a bank. Kenya, Tanzania, Uganda, and Rwanda are live on Google Play. Send and Pay still run on Kenya M-Pesa today.",
+    answer: `LipaBill is a local-first money tracker: where it went, what keeps costing you, and the next move — send, pay, get paid, share a social code, or show the ticket you already bought. It is not a bank. ${liveCountriesPhrase()} are live on Google Play. Send and Pay still run on Kenya M-Pesa today.`,
   },
   {
     question: "Does it work when data is weak?",
@@ -66,8 +135,7 @@ export const homeFaqs = [
   },
   {
     question: "When can I download it?",
-    answer:
-      "LipaBill is on Google Play for Android in Kenya, Tanzania, Uganda, and Rwanda. Open the listing from this site.",
+    answer: `LipaBill is on Google Play for Android in ${liveCountriesPhrase()}. Open the listing from this site.`,
   },
 ] as const;
 
@@ -76,8 +144,7 @@ export const supportFaqs = [
   ...homeFaqs,
   {
     question: "Does LipaBill read all my SMS?",
-    answer:
-      "No. If you allow SMS, it reads confirmation texts from the wallets and banks you enable — M-Pesa, Airtel Money, MTN MoMo, KCB, and others in Kenya, Tanzania, Uganda, and Rwanda. It does not send SMS, does not keep OTPs, and is not your default messaging app.",
+    answer: `No. If you allow SMS, it reads confirmation texts from the wallets and banks you enable — M-Pesa, Airtel Money, MTN MoMo, telebirr, KCB, and others in ${liveCountriesPhrase()}. It does not send SMS, does not keep OTPs, and is not your default messaging app.`,
   },
   {
     question: "Do I have to allow every permission?",
@@ -132,11 +199,11 @@ export function softwareApplicationJsonLd() {
       absoluteUrl("/screenshots/sgr.jpg"),
     ],
     inLanguage: "en-KE",
-    countriesSupported: ["KE", "TZ", "UG", "RW"],
+    countriesSupported: [...liveCountryCodes],
     releaseDate: launchDayIso,
     featureList: [
       "See where your money actually went, from confirmation texts on this phone",
-      "Ledgers for Kenya, Tanzania, Uganda, and Rwanda — wallets and banks you pick",
+      `Ledgers for ${liveCountriesPhrase()} — wallets and banks you pick`,
       "Send money and Pay Paybill, till, or Pochi on Kenya M-Pesa — confirmed before the money moves",
       "Repeat a past payment",
       "Receive with a shareable pay link or QR",
@@ -160,9 +227,9 @@ export function softwareApplicationJsonLd() {
 export function llmsTxt() {
   return `# ${site.name}
 
-> ${site.shortDescription} Kenya, Tanzania, Uganda, and Rwanda are live on Google Play.
+> ${site.shortDescription} ${liveCountriesPhrase()} are live on Google Play.
 
-LipaBill is a local-first money tracker: where it went, what keeps costing you, then the next move — send, pay, get paid, share a social code, or show the ticket you already bought. It is not a bank. Ledgers for Kenya, Tanzania, Uganda, and Rwanda are live. Send and Pay still run on Kenya M-Pesa today. There is no LipaBill account that holds your history.
+LipaBill is a local-first money tracker: where it went, what keeps costing you, then the next move — send, pay, get paid, share a social code, or show the ticket you already bought. It is not a bank. Ledgers for ${liveCountriesPhrase()} are live. Send and Pay still run on Kenya M-Pesa today. There is no LipaBill account that holds your history.
 
 ## Download
 
@@ -198,7 +265,7 @@ export function llmsFullTxt() {
 
 > ${site.description}
 
-This file is a factual summary of the marketing site at ${site.url}. LipaBill is a local-first money tracker on Android: where it went, what keeps costing you, then send, pay, a receive QR, social profile codes, and the tickets you already bought. It is not a bank. Kenya, Tanzania, Uganda, and Rwanda are live on Google Play (${playStore.url}). Send and Pay still run on Kenya M-Pesa today.
+This file is a factual summary of the marketing site at ${site.url}. LipaBill is a local-first money tracker on Android: where it went, what keeps costing you, then send, pay, a receive QR, social profile codes, and the tickets you already bought. It is not a bank. ${liveCountriesPhrase()} are live on Google Play (${playStore.url}). Send and Pay still run on Kenya M-Pesa today.
 
 ## What it does
 
@@ -206,7 +273,7 @@ This file is a factual summary of the marketing site at ${site.url}. LipaBill is
 - Repeat a past payment (automatic M-Pesa USSD screen fill via AccessibilityService after Confirm, or copy details).
 - Receive — share a QR or pay link for your phone, till, or paybill.
 - Socials on Request — save handles for WhatsApp, Facebook, Instagram, TikTok, YouTube, X, Telegram, LinkedIn, and Threads; show a QR or share the https profile link. Handles stay on the phone; LipaBill does not host a public profile page.
-- With optional SMS permission, read confirmation messages from the wallets and banks you enable in Kenya, Tanzania, Uganda, and Rwanda (M-Pesa, Airtel Money, MTN MoMo, Mixx, HaloPesa, KCB, and others) into an encrypted local ledger (including Fuliza, savings, airtime on Kenya M-Pesa).
+- With optional SMS permission, read confirmation messages from the wallets and banks you enable in ${liveCountriesPhrase()} (M-Pesa, Airtel Money, MTN MoMo, telebirr, Mixx, HaloPesa, KCB, CBE, and others) into an encrypted local ledger (including Fuliza, savings, airtime on Kenya M-Pesa).
 - Insights charts from that history; optional no-spend challenges and a weekly check-in.
 - Tickets as what the money became: events and SGR / Madaraka Express (scan, paste, PKPass, e-ticket, booking SMS), plus pass reminders; share a receive QR for phone, till, or paybill. Flight boarding passes are coming soon.
 - Favourites on home; hide balance until you tap; app lock with fingerprint, face, or phone PIN.
@@ -221,7 +288,7 @@ To keep the app stable, LipaBill uses Google Firebase for product analytics and 
 
 ## Download
 
-The Android app is on Google Play: ${playStore.url}. Kenya, Tanzania, Uganda, and Rwanda are live. Emails collected on this site are only for optional product notes. Email ${site.email} to be removed.
+The Android app is on Google Play: ${playStore.url}. ${liveCountriesPhrase()} are live. Emails collected on this site are only for optional product notes. Email ${site.email} to be removed.
 
 ## Common questions
 

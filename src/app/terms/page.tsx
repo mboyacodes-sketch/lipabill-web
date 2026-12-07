@@ -58,8 +58,8 @@ export default function TermsPage() {
         <h2>Who may use it</h2>
         <p>
           You must be 18 or older and able to enter a contract under Kenyan
-          law. The app is on Google Play for Kenya, Tanzania, Uganda, and
-          Rwanda. Ledgers there read confirmation SMS for the wallets and
+          law. The app is on Google Play for Kenya, Tanzania, Uganda, Rwanda,
+          and Ethiopia. Ledgers there read confirmation SMS for the wallets and
           banks you enable. Send and Pay still run on Kenya M-Pesa only.
         </p>
       </section>

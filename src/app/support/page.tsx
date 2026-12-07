@@ -48,8 +48,8 @@ export default function SupportPage() {
         </h1>
         <p className="mt-4 text-[1.05rem] leading-relaxed text-ink-soft">
           LipaBill brings your money picture together. The Android app is on
-          Google Play for Kenya, Tanzania, Uganda, and Rwanda. Here’s how to
-          reach us.
+          Google Play for Kenya, Tanzania, Uganda, Rwanda, and Ethiopia. Here’s
+          how to reach us.
         </p>
 
         <section className="mt-12 rounded-2xl border border-line bg-sky-soft/50 p-6">
@@ -58,8 +58,8 @@ export default function SupportPage() {
           </p>
           <p className="mt-2 text-xl font-semibold text-ink">On Google Play</p>
           <p className="mt-2 text-ink-soft">
-            Kenya, Tanzania, Uganda, and Rwanda are live. Send and Pay still run
-            on Kenya M-Pesa.
+            Kenya, Tanzania, Uganda, Rwanda, and Ethiopia are live. Send and Pay
+            still run on Kenya M-Pesa.
             <span className="mt-4 block">
               <PlayStoreButton />
             </span>

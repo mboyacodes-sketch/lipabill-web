@@ -1,7 +1,7 @@
 /** Catalog mirrored from the Android AppRegion / MoneySource model. */
 
 export type RailKind = "wallet" | "bank";
-export type RegionId = "KE" | "TZ" | "UG" | "RW";
+export type RegionId = "KE" | "TZ" | "UG" | "RW" | "ET";
 
 export type Rail = {
   id: string;
@@ -153,6 +153,31 @@ export const regions: RegionCatalog[] = [
       { who: "Moto", railId: "mtn", amount: "1,200" },
       { who: "BK", railId: "bk", amount: "34,000" },
       { who: "Market", railId: "airtel", amount: "4,500" },
+    ],
+  },
+  {
+    id: "ET",
+    name: "Ethiopia",
+    city: "Addis Ababa",
+    currencyCode: "ETB",
+    currencySymbol: "Br",
+    available: "29,600",
+    canSendPay: false,
+    hasFuliza: false,
+    comingSoon: false,
+    primaryWallet: "telebirr",
+    rails: [
+      w("telebirr", "telebirr"),
+      w("mpesa", "M-Pesa"),
+      b("cbe", "CBE"),
+      b("awash", "Awash Bank"),
+      b("dashen", "Dashen Bank"),
+      b("abyssinia", "Bank of Abyssinia"),
+    ],
+    sample: [
+      { who: "Hana", railId: "telebirr", amount: "2,400" },
+      { who: "CBE transfer", railId: "cbe", amount: "12,000" },
+      { who: "Market", railId: "mpesa", amount: "850" },
     ],
   },
 ];

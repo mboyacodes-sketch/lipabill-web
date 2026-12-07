@@ -39,7 +39,7 @@ export function PlayStoreButton({
 
 /** Compact Play CTA used at the end of interior pages. */
 export function PlayStoreCta({
-  note = "LipaBill is on Google Play for Android in Kenya.",
+  note = "LipaBill is on Google Play for Android in East Africa.",
 }: {
   note?: string;
 }) {

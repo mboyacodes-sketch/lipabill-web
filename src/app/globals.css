@@ -426,6 +426,23 @@ body {
       var(--canvas);
   }
 
+  /* Ethiopia launch week — warmer highland wash, same design system */
+  .hero-bg-ethiopia {
+    background:
+      radial-gradient(48% 55% at 8% 12%, rgba(243, 213, 140, 0.55), transparent 68%),
+      radial-gradient(55% 60% at 92% 18%, rgba(220, 230, 242, 0.9), transparent 70%),
+      radial-gradient(40% 48% at 72% 88%, rgba(107, 78, 46, 0.14), transparent 70%),
+      var(--canvas);
+  }
+
+  .ethiopia-banner {
+    background:
+      linear-gradient(135deg, #1a1208 0%, var(--night) 42%, #243652 100%);
+    box-shadow:
+      inset 0 0 0 1px rgba(243, 213, 140, 0.22),
+      0 28px 70px -18px rgba(15, 28, 51, 0.6);
+  }
+
   .eyebrow {
     font-size: 0.72rem;
     font-weight: 600;

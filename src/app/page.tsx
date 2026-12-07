@@ -1,10 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
-import { NotifyForm } from "@/components/NotifyForm";
-import { PlayStoreButton } from "@/components/PlayStoreButton";
 import { RailsStage } from "@/components/RailsStage";
 import { SiteFooter } from "@/components/SiteChrome";
+import { HomeClosingCta } from "@/components/home/HomeClosingCta";
+import { HomeHero } from "@/components/home/HomeHero";
 import { HomeNav } from "@/components/home/HomeNav";
 import { SmsToStory } from "@/components/home/SmsToStory";
 import { legalPaths } from "@/lib/legal";
@@ -31,51 +31,7 @@ export default function Home() {
 
       <HomeNav />
 
-      {/* ───────────── Hero ───────────── */}
-      <section className="hero-bg relative overflow-hidden">
-        <div className="mx-auto grid max-w-7xl items-center gap-14 px-5 pb-20 pt-10 sm:px-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:gap-10 lg:pb-28 lg:pt-16">
-          <div className="relative z-10">
-            <p className="inline-flex items-center gap-2 rounded-full border border-night/10 bg-white/70 py-1.5 pl-1.5 pr-3.5 text-xs font-medium text-night/80">
-              <span className="rounded-full bg-accent px-2 py-0.5 text-[0.65rem] font-bold uppercase tracking-wider text-night">
-                Live
-              </span>
-              Kenya · Tanzania · Uganda · Rwanda
-            </p>
-            <h1 className="mt-7 text-[clamp(3rem,1.6rem+5.4vw,6.25rem)] font-semibold leading-[0.92] tracking-[-0.045em]">
-              Your money
-              <br />
-              has a{" "}
-              <span className="serif accent-mark italic tracking-[-0.02em]">story.</span>
-            </h1>
-            <p className="mt-7 max-w-[34rem] text-lg leading-relaxed text-night/70 sm:text-xl">
-              LipaBill turns the M-Pesa, Airtel and bank texts already on your
-              phone into one clear picture of where it went — then lets you
-              send, pay, or show the ticket, even when data is weak.
-            </p>
-            <div className="mt-9 flex flex-wrap items-center gap-4">
-              <PlayStoreButton />
-              <a href="#how" className="btn-ghost">
-                See how it works
-                <span aria-hidden>↓</span>
-              </a>
-            </div>
-            <dl className="mt-12 grid max-w-lg grid-cols-3 divide-x divide-night/10 border-y border-night/10">
-              {[
-                ["Free", "on Google Play"],
-                ["No sign-up", "nothing to create"],
-                ["On-device", "ledger stays here"],
-              ].map(([k, v]) => (
-                <div key={k} className="px-3 py-4 first:pl-0 sm:px-4">
-                  <dt className="whitespace-nowrap text-[0.95rem] font-semibold tracking-tight sm:text-lg">{k}</dt>
-                  <dd className="mt-0.5 text-xs text-night/55">{v}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-
-          <HeroVisual />
-        </div>
-      </section>
+      <HomeHero />
 
       {/* ───────────── Wallet marquee ───────────── */}
       <section className="border-y border-night bg-night py-5 text-white" aria-label="Supported wallets and banks">
@@ -395,104 +351,10 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ───────────── Final CTA ───────────── */}
-      <section className="bg-canvas px-5 py-20 sm:px-8 sm:py-24">
-        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[2.5rem] bg-night px-7 py-16 text-white sm:px-14 sm:py-20">
-          <div
-            aria-hidden
-            className="absolute -right-24 -top-24 h-[28rem] w-[28rem] rounded-full bg-[radial-gradient(circle,rgba(242, 212, 138,0.35),transparent_65%)]"
-          />
-          <div className="relative grid gap-12 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:items-end">
-            <div>
-              <h2 className="text-[clamp(2.6rem,1.4rem+5vw,5.5rem)] font-semibold leading-[0.92] tracking-[-0.045em]">
-                See where it <span className="serif italic text-accent">went.</span>
-                <br />
-                Then move.
-              </h2>
-              <p className="mt-6 max-w-lg text-lg leading-relaxed text-white/65">
-                Free on Google Play for Android in Kenya, Tanzania, Uganda and
-                Rwanda. Send and Pay run on Kenya M-Pesa.
-              </p>
-              <div className="mt-9">
-                <PlayStoreButton tone="onDark" />
-              </div>
-            </div>
-            <div id="notify" className="scroll-mt-24 rounded-[1.5rem] bg-white p-6 text-night">
-              <p className="font-semibold">Product notes, now and then</p>
-              <p className="mt-1 text-sm text-night/60">
-                New countries and features. No spam.
-              </p>
-              <NotifyForm className="mt-5" />
-            </div>
-          </div>
-        </div>
-      </section>
+      <HomeClosingCta />
 
       <SiteFooter showCta={false} />
     </main>
-  );
-}
-
-function HeroVisual() {
-  return (
-    <div className="relative mx-auto h-[34rem] w-full max-w-[34rem] sm:h-[40rem]">
-      {/* Backdrop disc */}
-      <div aria-hidden className="absolute left-1/2 top-1/2 h-[30rem] w-[30rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[linear-gradient(150deg,#4a6d80_0%,var(--teal)_45%,var(--night)_100%)] sm:h-[36rem] sm:w-[36rem]" />
-      <div
-        aria-hidden
-        className="absolute left-1/2 top-1/2 h-[30rem] w-[30rem] -translate-x-1/2 -translate-y-1/2 rounded-full sm:h-[36rem] sm:w-[36rem]"
-        style={{
-          background:
-            "repeating-radial-gradient(circle at center, transparent 0 46px, rgba(255,255,255,0.05) 46px 47px)",
-        }}
-      />
-
-      {/* Back phone */}
-      <Phone
-        src="/screenshots/insights-overview.jpg"
-        alt=""
-        className="absolute right-[2%] top-[14%] w-[11rem] rotate-[9deg] opacity-95 sm:w-[13rem]"
-      />
-      {/* Front phone */}
-      <Phone
-        src="/screenshots/home-ledger.jpg"
-        alt="LipaBill home screen with an M-Pesa card, Send, Pay, Insights and Passes"
-        className="absolute left-1/2 top-1/2 w-[14.5rem] -translate-x-[58%] -translate-y-1/2 rotate-[-3deg] sm:w-[17rem]"
-        priority
-      />
-
-      {/* SMS note */}
-      <div className="note bob absolute left-[-2%] top-[6%] z-20 hidden w-[15rem] p-3.5 sm:block" style={{ ["--r" as string]: "-4deg" }}>
-        <div className="flex items-center gap-2">
-          <span className="flex h-6 w-6 items-center justify-center rounded-full bg-night text-[0.55rem] font-bold text-white">MP</span>
-          <p className="text-[0.7rem] font-semibold">MPESA · text</p>
-        </div>
-        <p className="mt-2 font-mono text-[0.68rem] leading-snug text-night/70">
-          Confirmed. Ksh2,500.00 sent to MAMA W. on 3/11/26…
-        </p>
-      </div>
-
-      {/* Sorted note */}
-      <div className="note bob bob-2 absolute right-[-3%] top-[58%] z-20 w-[13.5rem] p-3" style={{ ["--r" as string]: "3deg" }}>
-        <div className="flex items-center gap-3">
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#f6e7c6] text-sm" aria-hidden>♥</span>
-          <div className="min-w-0 flex-1">
-            <p className="text-sm font-semibold">Family</p>
-            <p className="text-[0.7rem] text-night/55">Sorted automatically</p>
-          </div>
-          <p className="text-sm font-semibold tabular-nums">−2,500</p>
-        </div>
-      </div>
-
-      {/* Pass note */}
-      <div className="note bob bob-3 absolute bottom-[3%] left-[2%] z-20 flex items-center gap-3 p-3 pr-4" style={{ ["--r" as string]: "-2deg" }}>
-        <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-accent text-sm font-bold" aria-hidden>▤</span>
-        <div>
-          <p className="text-sm font-semibold">NBO → MSA</p>
-          <p className="text-[0.7rem] text-night/55">Pass opens offline</p>
-        </div>
-      </div>
-    </div>
   );
 }
 
