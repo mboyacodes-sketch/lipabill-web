@@ -1,6 +1,7 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { useEthiopiaLivePromo } from "@/lib/promo";
 import {
   railLabel,
   regions,
@@ -10,6 +11,7 @@ import {
 } from "@/lib/rails";
 
 export function RailsStage() {
+  const ethiopiaPromo = useEthiopiaLivePromo();
   const [regionId, setRegionId] = useState<RegionId>("KE");
   const region = useMemo(
     () => regions.find((item) => item.id === regionId) ?? regions[0],
@@ -18,6 +20,14 @@ export function RailsStage() {
   const [picked, setPicked] = useState<Set<string>>(
     () => new Set(starterIds(regions[0]))
   );
+
+  useEffect(() => {
+    if (!ethiopiaPromo) return;
+    const et = regions.find((item) => item.id === "ET");
+    if (!et) return;
+    setRegionId("ET");
+    setPicked(new Set(starterIds(et)));
+  }, [ethiopiaPromo]);
 
   function chooseCountry(next: RegionCatalog) {
     setRegionId(next.id);
@@ -51,15 +61,24 @@ export function RailsStage() {
         <div className="mt-3 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-xl">
             <h2 className="text-[clamp(1.75rem,1.2rem+2vw,2.75rem)] font-semibold leading-[1.08] tracking-tight text-white">
-              Four countries.
-              <br />
-              One phone ledger.
+              {ethiopiaPromo ? (
+                <>
+                  Ethiopia joins.
+                  <br />
+                  Five-country ledger.
+                </>
+              ) : (
+                <>
+                  Five countries.
+                  <br />
+                  One phone ledger.
+                </>
+              )}
             </h2>
             <p className="mt-4 text-[1.05rem] leading-relaxed text-sky/85">
-              Wallets and banks already send confirmation texts. LipaBill
-              keeps the ones you choose in Kenya, Tanzania, Uganda, and
-              Rwanda — encrypted here, not in a cloud account. Send and Pay
-              stay Kenya M-Pesa.
+              {ethiopiaPromo
+                ? "Now reading telebirr, M-Pesa, CBE, Awash, Dashen and Abyssinia in Ethiopia — plus Kenya, Tanzania, Uganda and Rwanda. Encrypted here, not in a cloud account. Send and Pay stay Kenya M-Pesa."
+                : "Wallets and banks already send confirmation texts. LipaBill keeps the ones you choose in Kenya, Tanzania, Uganda, Rwanda, and Ethiopia — encrypted here, not in a cloud account. Send and Pay stay Kenya M-Pesa."}
             </p>
           </div>
           <p
@@ -88,7 +107,7 @@ export function RailsStage() {
         <div
           role="tablist"
           aria-label="Country"
-          className="mt-10 grid grid-cols-2 gap-2 sm:flex"
+          className="mt-10 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:flex"
         >
           {regions.map((item) => {
             const selected = item.id === region.id;

@@ -2,8 +2,8 @@ import { playStore, site } from "@/lib/site";
 
 /** Public legal facts. Do not invent a company number, PIN, or street address here. */
 export const legal = {
-  updatedIso: "2026-11-02",
-  updatedLabel: "2 November 2026",
+  updatedIso: "2026-12-07",
+  updatedLabel: "7 December 2026",
   tradingName: "LipaBill",
   product: "LipaBill Android app, iOS app, and lipabill.app",
   country: "Kenya",
@@ -36,6 +36,12 @@ export const thirdPartyMarks = [
   "KCB",
   "Equity",
   "MTN",
+  "telebirr",
+  "Ethio telecom",
+  "CBE",
+  "Awash Bank",
+  "Dashen Bank",
+  "Bank of Abyssinia",
   "Google Play",
   "Madaraka Express",
   "SGR",

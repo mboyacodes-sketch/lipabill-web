@@ -1,4 +1,5 @@
 import { PlayStoreButton } from "@/components/PlayStoreButton";
+import { liveCountriesPhrase } from "@/lib/site";
 
 export function LaunchPromo({ className = "" }: { className?: string }) {
   return (
@@ -12,7 +13,7 @@ export function LaunchPromo({ className = "" }: { className?: string }) {
         East Africa is live
       </p>
       <p className="mt-2 max-w-xs text-sm leading-relaxed text-mute">
-        Kenya, Tanzania, Uganda, and Rwanda. Send and Pay stay Kenya M-Pesa.
+        {liveCountriesPhrase()}. Send and Pay stay Kenya M-Pesa.
       </p>
       <div className="mt-5 flex flex-col items-center lg:items-start">
         <PlayStoreButton />
